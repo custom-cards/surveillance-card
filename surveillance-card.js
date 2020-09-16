@@ -74,7 +74,8 @@ class SurveillanceCard extends LitElement {
       updateInterval: { type: Number },
       recordingDuration: { type: Number },
       showCaptureButtons: { type: Boolean },
-      liveStream: { type: Boolean }
+      liveStream: { type: Boolean },
+      focusInterval: { type: Number }
     };
   }
 
@@ -110,6 +111,7 @@ class SurveillanceCard extends LitElement {
     this.liveStream = config.camera_view === "live";
     this.thumbPosition = config.thumb_position || "left";
     this.muted = config.muted === true;
+    this.focusInterval = (config.focus_interval || 0) * 1000;
 
     // There must be better way to tell if HA front end running from app or browser
     // Confirmed working on iOS, should be verified on Android app
@@ -186,6 +188,21 @@ class SurveillanceCard extends LitElement {
     if (this.selectedCamera !== camera) {
       this.selectedCamera = camera;
     }
+
+    if (this.focusInterval >= 10000) {
+      setTimeout(() => { this._nextCamera() }, this.focusInterval);
+    }
+  }
+
+  _nextCamera() {
+    let current_index = this.cameras.indexOf(this.selectedCamera);
+    let next_index = current_index + 1;
+    
+    if (next_index >= this.cameras.length) {
+      next_index = 0;
+    }
+
+    this._updateSelectedCamera(this.cameras[next_index]);
   }
 
   _cameraSortComparer(cameraA, cameraB) {
@@ -233,7 +250,6 @@ class SurveillanceCard extends LitElement {
         width: 100%;
         display: flex;
         align-items: stretch;
-        position: absolute;
       }
 
       .thumbs {
