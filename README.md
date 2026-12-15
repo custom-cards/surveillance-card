@@ -36,6 +36,8 @@ Each entry in the camera list takes the following options
 
 ---
 
+<!-- ha-marketplace:exclude-start -->
+
 ## Install Using HACS
 
 ### Simple Install (Requires Core 2022.8 or newer)
@@ -73,6 +75,8 @@ cameras:
 ```
 
 ---
+
+<!-- ha-marketplace:exclude-end -->
 
 ## Saving Snapshots from Cameras
 
